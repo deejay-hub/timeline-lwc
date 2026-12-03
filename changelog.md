@@ -1,5 +1,24 @@
 # Change Log
 
+## DD Mmm 2027 v1.17.0
+
+**WHAT'S NEW**
+-   Changed Salesforce API to v68.0 from v66.0
+-   Added a Heatmap minimap format, selectable with the new Minimap Format setting in App Builder (Dotmap remains the default)
+-   Heatmap shades morning and afternoon cells by record volume, with date-only records counted in both and contrast that meets WCAG
+-   Added support for dark mode in SLDS 2 (Enhanced Lightning)
+-   Replaced the bundled illustrations with standard Salesforce illustrations that adapt to dark mode
+-   Performance improvements describing only the configured objects instead of every object in the org
+-   Updated development dependencies to resolve security advisories
+
+**BUG FIXES**
+-   Fixed the timeline failing to load when a record had a blank lookup, an inaccessible field, an unreadable date or a design attribute was unset
+-   Fixed Master Record ID and field history relationships not being excluded in non-English orgs
+-   Fixed the timeline not redrawing when console panels or utility bars resize the canvas
+-   Fixed the timeline not redrawing when returning to a background console tab
+-   Fixed record labels, x axis and mini map staying light or unreadable in dark mode
+-   Fixed date-only records being plotted at midnight UTC, which could place them on the wrong day depending on the user's timezone
+
 ## 21 May 2026 v1.16.0
 
 **WHAT'S NEW**
