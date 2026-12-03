@@ -90,7 +90,7 @@ cd timeline-lwc
         }
     ],
     "sfdcLoginUrl": "https://login.salesforce.com",
-    "sourceApiVersion": "66.0"
+    "sourceApiVersion": "68.0"
 }
 ```
 
