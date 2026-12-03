@@ -10,6 +10,7 @@ import TIMEZONE from '@salesforce/i18n/timeZone';
 import getTimelineData from '@salesforce/apex/TimelineService.getTimelineRecords';
 import getTimelineTypes from '@salesforce/apex/TimelineService.getTimelineTypes';
 import { refreshApex } from '@salesforce/apex';
+import { parseDateOnly, bucketRecords } from 'c/timelineUtils';
 
 import d3JS from '@salesforce/resourceUrl/d3minified';
 
@@ -713,7 +714,9 @@ export default class timeline extends NavigationMixin(LightningElement) {
                 convertDate = convertDate + '.000Z';
             }
 
-            let localDate = new Date(convertDate);
+            const isDateOnly = record.positionDateType === 'DATE';
+            //A date-only value is local midnight so it lands on the same day it is displayed on
+            let localDate = isDateOnly ? parseDateOnly(convertDate) : new Date(convertDate);
 
             //A record with no usable date cannot be positioned, and formatting an invalid
             //date throws, which would take the whole timeline down with it
@@ -732,6 +735,7 @@ export default class timeline extends NavigationMixin(LightningElement) {
 
             recordCopy.positionDateValue = dateFormatter.format(localDate);
             recordCopy.time = localDate;
+            recordCopy.isDateOnly = isDateOnly;
 
             recordCopy.detailField = record.detailField;
             recordCopy.detailFieldLabel = record.detailFieldLabel;
@@ -1249,21 +1253,7 @@ export default class timeline extends NavigationMixin(LightningElement) {
         const cellWidth = timelineMap.width / numColumns;
         const bucketDays = bucketMs / (1000 * 60 * 60 * 24);
 
-        const cells = [];
-        for (let i = 0; i < numColumns; i++) {
-            cells.push({ index: i, am: 0, pm: 0 });
-        }
-
-        data.forEach(function (record) {
-            const offset = record.time.getTime() - domain[0].getTime();
-            if (offset < 0 || offset >= totalMs) return;
-            const idx = Math.min(numColumns - 1, Math.floor(offset / bucketMs));
-            if (record.time.getHours() < 12) {
-                cells[idx].am += 1;
-            } else {
-                cells[idx].pm += 1;
-            }
-        });
+        const cells = bucketRecords(data, domain, numColumns);
 
         const flat = [];
         cells.forEach(function (c) {
@@ -1311,7 +1301,8 @@ export default class timeline extends NavigationMixin(LightningElement) {
             .attr('rx', 3)
             .attr('ry', 3);
 
-        enter.merge(join)
+        enter
+            .merge(join)
             .attr('x', function (c) {
                 return c.index * cellWidth + 0.5;
             })
