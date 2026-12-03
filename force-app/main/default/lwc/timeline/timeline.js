@@ -109,12 +109,12 @@ export default class timeline extends NavigationMixin(LightningElement) {
 
     illustrationHeader; //Header to display when an information box displays
     illustrationSubHeader; //Sub Header to display when an info box appears
-    illustrationType; //Type of illustration to display, 'error' or 'no data'
+    illustrationType; //Standard illustration name (category:name) for lightning-empty-state
 
     todayColourMap = {
         Blue: '#107cad',
         Green: '#2e844a',
-        Black: '#444444',
+        Black: 'var(--slds-g-color-on-surface-2, #444444)',
         Purple: '#9050e9',
         Indigo: '#5867e8',
         Teal: '#0b827c',
@@ -1081,28 +1081,28 @@ export default class timeline extends NavigationMixin(LightningElement) {
 
             switch (type) {
                 case 'No-Data':
-                    this.illustrationType = 'Desert';
+                    this.illustrationType = 'noresults:unknown';
                     this.isError = false;
                     this.noData = true;
                     break;
                 case 'No-Access':
-                    this.illustrationType = 'NoAccess';
+                    this.illustrationType = 'access:request';
                     this.isError = false;
                     this.noData = false;
                     break;
                 case 'No-Filter-Data':
-                    this.illustrationType = 'Desert';
+                    this.illustrationType = 'noresults:filter';
                     this.isError = false;
                     this.noFilterData = true;
                     break;
                 case 'Setup-Error':
-                    this.illustrationType = 'Setup';
+                    this.illustrationType = 'error:recoverable';
                     this.isError = true;
                     this.noFilterData = false;
                     this.noData = false;
                     break;
                 default:
-                    this.illustrationType = 'PageNotAvailable';
+                    this.illustrationType = 'error:unrecoverable';
                     this.isError = true;
                     break;
             }
@@ -1222,9 +1222,7 @@ export default class timeline extends NavigationMixin(LightningElement) {
 
             timelineMap.records
                 .append('rect')
-                .attr('style', function () {
-                    return 'fill: #107cad; stroke: #107cad';
-                })
+                .attr('class', 'timeline-map-record-mark')
                 .attr('width', 3)
                 .attr('height', 2)
                 .attr('rx', 0.2)
@@ -1400,11 +1398,7 @@ export default class timeline extends NavigationMixin(LightningElement) {
             .enter()
             .append('path')
             .attr('class', 'handle--custom')
-            .attr('fill', '#107cad')
-            .attr('fill-opacity', 1)
-            .attr('stroke', '#000')
             .attr('height', 40)
-            .attr('stroke-width', 1)
             .attr('cursor', 'ew-resize')
             .attr(
                 'd',

@@ -200,6 +200,8 @@ describe('c-timeline', () => {
         } finally {
             delete global.ResizeObserver;
         }
+    });
+
     it('summarises the configured zoom range', async () => {
         const element = await buildTimeline();
 
