@@ -27,7 +27,7 @@
 .illustration {
     padding: 10px 5px 5px 5px;
     border-radius: 5px 5px 5px 5px;
-    background-color: #fff;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
     width: 100%;
     height: 100%;
     position: absolute;
@@ -42,16 +42,16 @@
 .timeline-container {
     position: relative;
     padding: 10px 5px 5px 5px;
-    background-color: #fff;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
     border-radius: 5px 5px 5px 5px;
-    border: #c9c9c9;
+    border: var(--slds-g-color-border-1, #c9c9c9);
     border-width: 1px;
     border-style: solid;
 }
 
 .timeline-container-hidden {
     padding: 10px 5px 5px 5px;
-    background-color: #fff;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
     border-radius: 5px 5px 5px 5px;
     display: none;
 }
@@ -63,36 +63,31 @@
 }
 
 .timeline-map-wrapper {
-    background-color: #eaf5fe;
+    background-color: var(--slds-g-color-surface-container-2, #eaf5fe);
     padding: 10px;
     overflow: hidden;
     border-radius: 0px 0px 3px 3px;
 }
 
-.timeline-canvas-record-line {
-    stroke: #d5dbe4;
-    stroke-width: 1;
-}
-
 .timeline-canvas {
     overflow-y: auto;
-    border-bottom: 1px solid #c9c9c9;
+    border-bottom: 1px solid var(--slds-g-color-border-1, #c9c9c9);
     overflow-x: hidden;
 }
 
 .timeline-canvas-axis {
-    background-color: #fff;
-    border-bottom: 1px solid #c9c9c9;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
+    border-bottom: 1px solid var(--slds-g-color-border-1, #c9c9c9);
     height: 25px;
 }
 
 .timeline-canvas-axis line {
-    stroke: #72a8e0;
+    stroke: var(--slds-g-color-border-accent-2, #72a8e0);
 }
 
 .timeline-map {
-    background-color: #fff;
-    border: 1px solid #107cad;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
+    border: 1px solid var(--slds-g-color-border-accent-2, #107cad);
     border-radius: 3px;
     height: 40px;
 }
@@ -123,58 +118,57 @@
 }
 
 .axis-label-LARGE text {
-    color: rgb(62, 62, 60);
+    color: var(--slds-g-color-on-surface-2, rgb(62, 62, 60));
     font-size: 0.7rem;
 }
 
 .axis-label-MEDIUM text {
-    color: rgb(62, 62, 60);
+    color: var(--slds-g-color-on-surface-2, rgb(62, 62, 60));
     font-size: 0.7rem;
 }
 
 .axis-label-SMALL text {
-    color: rgb(62, 62, 60);
+    color: var(--slds-g-color-on-surface-2, rgb(62, 62, 60));
     font-size: 0.7rem;
 }
 
 /* axis tick marks */
 .axis-ticks line {
     stroke-width: 1;
-    stroke: #c9c9c9;
+    stroke: var(--slds-g-color-border-1, #c9c9c9);
     stroke-dasharray: 9, 9;
     shape-rendering: crispEdges;
 }
 
 .axis-ticks-LARGE line {
     stroke-width: 1;
-    stroke: #c9c9c9;
+    stroke: var(--slds-g-color-border-1, #c9c9c9);
     stroke-dasharray: 9, 9;
     shape-rendering: crispEdges;
 }
 
 .axis-ticks-MEDIUM line {
     stroke-width: 1;
-    stroke: #c9c9c9;
+    stroke: var(--slds-g-color-border-1, #c9c9c9);
     stroke-dasharray: 9, 9;
     shape-rendering: crispEdges;
 }
 
 .axis-ticks-SMALL line {
     stroke-width: 1;
-    stroke: #c9c9c9;
-    --stroke: rgb(221, 224, 228);
+    stroke: var(--slds-g-color-border-1, #c9c9c9);
     stroke-dasharray: 9, 9;
     shape-rendering: crispEdges;
 }
 
 .timeline-map-axis line {
-    stroke: #107cad;
+    stroke: var(--slds-g-color-accent-2, #107cad);
 }
 
 .timeline-map-axis text {
-    fill: #107cad;
+    fill: var(--slds-g-color-accent-2, #107cad);
     height: 10px;
-    color: #107cad;
+    color: var(--slds-g-color-accent-2, #107cad);
     font-size: 0.7rem;
 }
 
@@ -195,37 +189,61 @@
     stroke: none;
 }
 
-/* heatmap cells — warm palette complementary to the cool-blue slider, GitHub-style empty cell */
+/* heatmap cells — the stroke matches the map background so cells keep their gaps in any color mode.
+   Levels l1-l4 are the accent color at rising opacity. accent-2 is the darker blue in light mode and the
+   lighter blue in dark mode, so levels l2-l4 hold at least 3:1 against the map background in both. */
 .timeline-map-heatmap-cell {
-    stroke: #ffffff;
+    stroke: var(--slds-g-color-surface-container-1, #fff);
     stroke-width: 0.75;
 }
 
+/* empty cells get a visible outline so the grid stays discernible */
 .timeline-map-heatmap-cell-l0 {
-    fill: #f3f4f6;
+    fill: var(--slds-g-color-surface-container-2, #f3f4f6);
+    stroke: var(--slds-g-color-border-1, #c9c9c9);
+}
+
+.timeline-map-heatmap-cell-l1,
+.timeline-map-heatmap-cell-l2,
+.timeline-map-heatmap-cell-l3,
+.timeline-map-heatmap-cell-l4 {
+    fill: var(--slds-g-color-accent-2, #107cad);
 }
 
 .timeline-map-heatmap-cell-l1 {
-    fill: #cfe6f6;
+    fill-opacity: 0.4;
 }
 
 .timeline-map-heatmap-cell-l2 {
-    fill: #7ec1e8;
+    fill-opacity: 0.62;
 }
 
 .timeline-map-heatmap-cell-l3 {
-    fill: #2a8fd1;
+    fill-opacity: 0.82;
 }
 
 .timeline-map-heatmap-cell-l4 {
-    fill: #0d4f86;
+    fill-opacity: 1;
+}
+
+/* records plotted on the map */
+.timeline-map-record-mark {
+    fill: var(--slds-g-color-accent-2, #107cad);
+    stroke: var(--slds-g-color-accent-2, #107cad);
 }
 
 /* brush */
 .brush .selection {
-    stroke: #107cad;
-    fill: #1ab9ff;
+    stroke: var(--slds-g-color-border-accent-2, #107cad);
+    fill: var(--slds-g-color-accent-1, #1ab9ff);
     fill-opacity: 0.3;
+}
+
+.handle--custom {
+    fill: var(--slds-g-color-accent-1, #107cad);
+    fill-opacity: 1;
+    stroke: var(--slds-g-color-on-surface-2, #000);
+    stroke-width: 1;
 }
 
 .timeline-canvas-record {
@@ -235,16 +253,16 @@
 }
 
 .timeline-canvas-record-label {
-    fill: rgb(63, 66, 71);
+    fill: var(--slds-g-color-on-surface-2, rgb(63, 66, 71));
     shape-rendering: crispEdges;
-    color: #080707;
+    color: var(--slds-g-color-on-surface-2, #080707);
     font-size: 0.8125rem;
     cursor: pointer;
 }
 
 .timeline-wrapper {
     --margin: 5px 5px 5px 5px;
-    border: 1px solid #747474;
+    border: 1px solid var(--slds-g-color-border-2, #747474);
     border-radius: 3px;
     -webkit-user-select: none;
     user-select: none;
@@ -256,8 +274,8 @@
 }
 
 .tooltip-panel {
-    background: rgb(243, 242, 242);
-    color: #fff;
+    background: var(--slds-g-color-surface-container-2, rgb(243, 242, 242));
+    color: var(--slds-g-color-on-surface-2, rgb(62, 62, 60));
     position: fixed !important;
     border-radius: 4px;
     padding: 14px;
@@ -277,7 +295,7 @@
 }
 
 .tooltip-popover {
-    background: rgb(243, 242, 242);
+    background: var(--slds-g-color-surface-container-2, rgb(243, 242, 242));
     border-radius: 0.25rem;
     width: 25rem;
     min-height: 2rem;
@@ -286,7 +304,7 @@
     --background-color: #fff;
     display: inline-block;
     box-shadow: 0 2px 3px 0 rgb(0 0 0 / 16%);
-    border: 1px solid #dddbda;
+    border: 1px solid var(--slds-g-color-border-1, #dddbda);
     position: relative;
 }
 
@@ -404,7 +422,7 @@
 .sticky-button {
     position: sticky;
     bottom: 0;
-    background-color: white;
+    background-color: var(--slds-g-color-surface-container-1, #fff);
     padding: 5px;
 }
 

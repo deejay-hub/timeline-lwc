@@ -1,8 +1,6 @@
 import { createElement } from '@lwc/engine-dom';
 import Illustration from 'c/illustration';
 
-jest.mock('@salesforce/resourceUrl/images', () => ({ default: 'https://static.example.com' }), { virtual: true });
-
 const appendIllustration = async (props = {}) => {
     const element = createElement('c-illustration', { is: Illustration });
     Object.assign(element, props);
@@ -19,38 +17,38 @@ describe('c-illustration', () => {
         }
     });
 
-    it('renders header and subheader when properties update', async () => {
-        const element = await appendIllustration({ header: 'Initial', subHeader: 'First' });
+    it('passes the header and illustration name to lightning-empty-state', async () => {
+        const element = await appendIllustration({ header: 'Sample Header', type: 'noresults:unknown' });
 
-        element.header = 'Sample Header';
-        element.subHeader = 'Sample Subheader';
-        await Promise.resolve();
-
-        expect(element.shadowRoot.querySelector('h3').textContent).toBe('Sample Header');
-        expect(element.shadowRoot.querySelector('p').textContent).toBe('Sample Subheader');
+        const emptyState = element.shadowRoot.querySelector('lightning-empty-state');
+        expect(emptyState).not.toBeNull();
+        expect(emptyState.title).toBe('Sample Header');
+        expect(emptyState.illustrationName).toBe('noresults:unknown');
     });
 
-    it('derives the illustration path from the type setter', async () => {
-        const element = await appendIllustration({ type: 'Error' });
+    it('renders the sub header in the description slot', async () => {
+        const element = await appendIllustration({ subHeader: 'Sample Subheader' });
 
-        const imageElement = element.shadowRoot.querySelector('img');
-        expect(imageElement.src).toBe('https://static.example.com/Illustrations/Error.svg');
+        const description = element.shadowRoot.querySelector('p[slot="description"]');
+        expect(description.textContent).toBe('Sample Subheader');
+    });
+
+    it('updates when properties change', async () => {
+        const element = await appendIllustration({ header: 'Initial', subHeader: 'First', type: 'error:recoverable' });
+
+        element.header = 'Changed';
+        element.subHeader = 'Second';
+        element.type = 'access:request';
+        await Promise.resolve();
+
+        const emptyState = element.shadowRoot.querySelector('lightning-empty-state');
+        expect(emptyState.title).toBe('Changed');
+        expect(emptyState.illustrationName).toBe('access:request');
+        expect(element.shadowRoot.querySelector('p').textContent).toBe('Second');
     });
 
     it('exposes the type getter', async () => {
-        const element = await appendIllustration({ type: 'Success' });
-        expect(element.type).toBe('Success');
-    });
-
-    it('ignores falsy type values and leaves img src unset', async () => {
-        const element = await appendIllustration({ type: '' });
-        const imageElement = element.shadowRoot.querySelector('img');
-        expect(imageElement.getAttribute('src')).toBeNull();
-    });
-
-    it('renders the static alt text for accessibility', async () => {
-        const element = await appendIllustration();
-        const imageElement = element.shadowRoot.querySelector('img');
-        expect(imageElement.getAttribute('alt')).toBe('Illustration');
+        const element = await appendIllustration({ type: 'error:unrecoverable' });
+        expect(element.type).toBe('error:unrecoverable');
     });
 });

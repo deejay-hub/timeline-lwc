@@ -1,8 +1,5 @@
 <template>
-    <img class="illustration-img" src={illustration} alt="Illustration" />
-
-    <div class="slds-text-longform">
-        <h3 class="illustration-heading slds-text-heading_medium">{header}</h3>
-        <p class="illustration-subheading slds-text-body_regular">{subHeader}</p>
-    </div>
+    <lightning-empty-state illustration-name={type} title={header}>
+        <p slot="description">{subHeader}</p>
+    </lightning-empty-state>
 </template>

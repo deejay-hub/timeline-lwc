@@ -1,23 +1,12 @@
 import { LightningElement, api } from 'lwc';
-import illustrations from '@salesforce/resourceUrl/images';
 
+/**
+ * Thin wrapper around lightning-empty-state. The platform picks the SLDS 1 or SLDS 2 artwork
+ * and adapts it for dark mode, so no illustration assets are shipped with the component.
+ */
 export default class Illustration extends LightningElement {
     @api header;
     @api subHeader;
-
-    illustration;
-    illustrationType;
-
-    @api
-    get type() {
-        return this.illustrationType;
-    }
-
-    set type(value) {
-        this.illustrationType = value;
-
-        if (value != null && value !== '') {
-            this.illustration = illustrations + '/Illustrations/' + value + '.svg';
-        }
-    }
+    // A standard illustration name in the form "category:name", e.g. "noresults:unknown"
+    @api type;
 }
